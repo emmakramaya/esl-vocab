@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Word Scramble</title>
+<style>
+  body { font-family: Arial; text-align: center; padding: 40px; background: #f2f8ff; }
+  #scramble { font-size: 40px; margin: 20px 0; letter-spacing: 10px; }
+  input { font-size: 20px; padding: 10px; width: 200px; }
+  button { padding: 10px 20px; font-size: 18px; margin-left: 10px; }
+</style>
+</head>
+<body>
+
+<h1>Word Scramble</h1>
+<p>Unscramble the word:</p>
+
+<div id="scramble">TCA</div>
+
+<input id="guess" placeholder="Type your guess">
+<button onclick="check()">Check</button>
+
+<p id="result"></p>
+
+<script>
+const words = ["cat", "dog", "sun", "tree", "book"];
+let word = words[Math.floor(Math.random() * words.length)];
+let scramble = word.split("").sort(() => Math.random() - 0.5).join("");
+document.getElementById("scramble").textContent = scramble.toUpperCase();
+
+function check() {
+  const guess = document.getElementById("guess").value.toLowerCase();
+  if (guess === word) {
+    document.getElementById("result").textContent = "Correct! 🎉";
+  } else {
+    document.getElementById("result").textContent = "Try again!";
+  }
+}
+</script>
+
+</body>
+</html>
